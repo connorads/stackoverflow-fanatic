@@ -53,13 +53,9 @@ import {
 
   if (!awarded) {
     console.log('User does not have Fanatic badge yet so capture progress');
-    await Promise.all([
-      page.waitForURL('**/users/**'),
-      page.click('.s-user-card'),
-    ]);
-    console.log('url', page.url());
-    await page.click('.js-select-badge-container');
     const progressSelector = '[data-badge-database-name="Fanatic"]';
+    await page.goto(`${url}users/${userid}?tab=badges`);
+    console.log('url', page.url());
     await page.waitForSelector(progressSelector);
     const text = await page.evaluate(
       (selector: string) =>
